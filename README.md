@@ -13,6 +13,8 @@ index.html                  Project homepage
 proposal/index.html         Complete formal proposal
 milestone/index.html        Milestone report (same content as milestone/milestone-report.pdf)
 milestone/figs/             Figures of the milestone report
+final/index.html            Final report (same content as final/final-report.pdf)
+final/figs/                 Figures of the final report
 assets/styles.css           Shared responsive and print styles
 assets/main.js              Print control and deployment URL enhancement
 assets/architecture.svg     Standalone technical architecture figure
@@ -30,7 +32,7 @@ From the repository root:
 python3 -m http.server 8000
 ```
 
-Visit <http://localhost:8000/> and <http://localhost:8000/proposal/>.
+Visit <http://localhost:8000/>, <http://localhost:8000/proposal/> and <http://localhost:8000/final/>.
 
 Validate all local pages, asset paths, and anchor links:
 
