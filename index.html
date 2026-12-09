@@ -19,6 +19,7 @@
       <a href="./" aria-current="page">Home</a>
       <a href="proposal/" >Proposal</a>
       <a href="milestone/" >Milestone</a>
+      <a href="final/" >Final Report</a>
       <a href="./#deliverables">Deliverables</a>
     </nav>
   </div>
@@ -32,6 +33,7 @@
     <div class="heading-links">
       <a class="proposal-link" href="proposal/">Read Project Proposal <span aria-hidden="true">→</span></a>
       <a class="proposal-link" href="milestone/">Read Milestone Report <span aria-hidden="true">→</span></a>
+      <a class="proposal-link" href="final/">Read Final Report <span aria-hidden="true">→</span></a>
     </div>
   </header>
 
@@ -94,7 +96,7 @@
       <li><h3>Batched Hybrid Search</h3><p>Candidates from multiple queries are grouped into larger GPU workloads. This aims to improve GPU utilization and reduce the overhead of many small kernel launches.</p></li>
       <li><h3>Pipelined Hybrid Search</h3><p>Asynchronous transfers and multiple buffers are used to overlap CPU graph traversal, communication, and GPU computation across independent query batches.</p></li>
     </ol>
-    <p class="section-note"><strong>Status, November 23:</strong> the CPU-only and basic hybrid strategies are built, return identical results, and are measured on both machines. The batched and pipelined strategies are next; see the <a href="milestone/">milestone report</a>.</p>
+    <p class="section-note"><strong>Status, December 10:</strong> all four strategies are built, and every hybrid returns exactly the results of CPU-only search, as the <a href="final/">final report</a> shows. On the lab machine ghc46, at efSearch 64 with 8 threads and 10,000 queries and with every vector resident on the GPU, the batched hybrid runs at 1.48× the throughput of CPU-only search and the pipelined hybrid at 1.75× with two groups and 1.84× with four. On ghc46 at efSearch 64 with 8 threads and 10,000 queries, with misses computed on the CPU, the batched hybrid is above CPU-only search only with every vector resident and the pipelined hybrid from 50% resident, at 1.09×.</p>
   </section>
 
   <section id="goals" aria-labelledby="goals-heading">
