@@ -158,6 +158,13 @@ td.who { white-space: nowrap; }
 .schedule-table th:first-child, .proposal-section .schedule-table th:first-child { width: 120px; white-space: nowrap; }
 .milestone-figure { margin: 18px 0 20px; }
 .milestone-figure img { display: block; width: 100%; max-width: 780px; height: auto; margin: 0 auto; border: 1px solid var(--line); }
+.figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; }
+.num-table .left { text-align: left; }
+.num-table td.left { white-space: normal; }
+.proposal-section .wide-table { min-width: 860px; }
+.proposal-section .wide-table th:first-child { width: auto; white-space: normal; }
+mark.todo { background: #fdecec; color: #a3122a; border: 1px solid #d9425a; border-radius: 2px; padding: 0 4px; font-size: .92em; }
+mark.todo-par { display: block; margin: 6px 0 0; padding: 6px 10px; }
 @media (max-width: 900px) {
   .container { width: calc(100% - 56px); }
   h1 { font-size: 33px; }
@@ -223,6 +230,9 @@ td.who { white-space: nowrap; }
   .milestone-figure { break-inside: avoid; page-break-inside: avoid; }
   .milestone-figure img { max-width: 5.6in; }
   .milestone-figure figcaption, .table-caption { font-size: 8pt; line-height: 1.5; }
+  .figure-pair img { max-width: 100%; }
+  .proposal-section .wide-table { min-width: 0; }
+  mark.todo { background: none; color: #a3122a; }
   .container { width: 100%; max-width: none; }
   .project-heading { padding: 0 0 15pt; }
   h1 { font-size: 23pt; line-height: 1.2; letter-spacing: -.4pt; }
