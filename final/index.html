@@ -234,12 +234,21 @@
 <section id="conclusion" class="proposal-section">
 <h2>7. Conclusion</h2>
 <p>The proposal’s target holds on both machines. On ghc46 with 8 threads and 10,000 queries Hybrid-Batch and Hybrid-Pipe beat Hybrid-Sync by 13.57× and 16.12× with every vector resident and 1.70× and 2.14× with every vector shipped. On ghc46, (a) with CPU misses Hybrid-Pipe crosses the CPU line at 50% resident and Hybrid-Batch only at 100%, (b) overlap gains 1.11–1.25× at equal <var>B</var>, not 1.5×, and (c) computing a miss on the CPU beats shipping it at every fraction we measured. On Delta (b) and (c) read the same, and (a) depends on the CPU-only loop. Once the GPU computes distances in large batches the CPU’s walk of the graph sets the limit, so the next step is a cheaper traverse phase: finding where its extra time goes, and traversal on the GPU.</p>
-<p><strong>Limits</strong> (in full in Appendix&nbsp;<a href="#limits">C</a>).</p>
+<p><strong>Limits.</strong> Appendix&nbsp;<a href="#limits">C</a> gives each item in full, with the measurement that would settle it.</p>
+<p><em>Unexplained results.</em></p>
 <ul>
-<li>CPU-only scales only 4.62–4.86× from 1 to 8 threads over efSearch 16 to 256 (10,000 queries) on ghc46 and 3.18–3.35× on Delta, for causes we did not measure.</li>
-<li>The traverse phase is slow at <var>f</var>&nbsp;=&nbsp;0 and grows with <var>B</var> above 1,024, and the gather is slow, all unexplained.</li>
-<li>Delta rests on three one-round sweeps on shared nodes, and its ratios depend on the CPU-only loop’s prefetch placement.</li>
-<li>All results are for SIFT1M on level 0 with a static resident set on an idle machine, and exactness relies on integer data.</li>
+<li><strong>CPU scaling.</strong> CPU-only scales only 4.62–4.86× from 1 to 8 threads over efSearch 16 to 256 (10,000 queries) on ghc46 and 3.18–3.35× on Delta. The cause is not measured. On Delta another prefetch placement explains part of the weaker scaling, and the rest is unexplained.</li>
+<li><strong>Idle time.</strong> Of the lockstep rows 3 of 615 on ghc46, 6 of 630 on ghc81 and none of 369 on Delta have an idle share above 0.05 outside the four phases, which is unexplained.</li>
+<li><strong>The traverse phase.</strong> At <var>f</var>&nbsp;=&nbsp;0 with CPU misses it takes 38.88&nbsp;µs per query on ghc46 against 25.91&nbsp;µs for all of CPU-only’s search, and we did not measure what the extra time is spent on. At <var>f</var>&nbsp;=&nbsp;1 it grows from 10.98&nbsp;µs at <var>B</var>&nbsp;=&nbsp;1,024 to 17.94 at 4,096, for reasons not measured.</li>
+<li><strong>The gather.</strong> On ghc46 the 8 threads copy shipped vectors into the staging at 9.65&nbsp;GB/s, against 25.6&nbsp;GB/s for CPU-only reading the same vectors and computing their distances. Why the copy is this slow is unexplained.</li>
+<li><strong>Launches and rows.</strong> On ghc46 launch medians of <code>sync_t8</code> lie on average 4.3% and 2.9% above its reported QPS when its efSearch ran first and second in the launch, six throughput lines and one stage-timing line have rows whose QPS spans more than 10% of the reported QPS, and the first of a launch’s three repetitions is the fastest or tied in 177 of 195 pairs of launch and efSearch in the lockstep strategies. All are unexplained.</li>
+</ul>
+<p><em>Scope of the results.</em></p>
+<ul>
+<li><strong>CPU clock.</strong> The sweep reads no CPU clock, so we cannot tie a slow launch or repetition to a lower clock.</li>
+<li><strong>Delta sweeps.</strong> Delta rests on three one-round sweeps on shared nodes, so a comparison that three sweeps resolve is still weak evidence where two lines are close. CPU, GPU, driver, operating system and compilers all differ, so we assign no difference between the machines to one of them.</li>
+<li><strong>Delta’s CPU-only loop.</strong> In a paired run on another Delta node CPU-only ran 12% below a variant with another prefetch placement at 8 threads and efSearch 64, so on Delta (a) and Qa2 depend on the CPU-only loop. Its placement was tuned on ghc46, not retuned for Delta, and why it is the slower one on Delta is unexplained.</li>
+<li><strong>Data and setting.</strong> All results are for SIFT1M on level 0 with a static resident set on an idle machine with the default wait policy, and exactness relies on integer data. How they transfer to a data set that does not fit, to higher dimensions or to an adaptive set is unknown.</li>
 </ul>
 <p></p>
 </section>
